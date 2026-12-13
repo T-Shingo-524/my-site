@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MY CREATIONS | 創作アーカイブ</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", sans-serif;
+      background-color: #f8f9fa;
+      color: #222;
+      margin: 0;
+      padding: 0;
+      line-height: 1.7;
+    }
+    header {
+      background-color: #fff;
+      border-bottom: 1px solid #e0e0e0;
+      padding: 40px 20px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 28px;
+      letter-spacing: 0.1em;
+    }
+    header p {
+      margin: 8px 0 0;
+      color: #666;
+      font-size: 14px;
+    }
+    main {
+      max-width: 960px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    .section-title {
+      font-size: 18px;
+      border-left: 4px solid #222;
+      padding-left: 12px;
+      margin-bottom: 24px;
+    }
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .work-card {
+      background: #fff;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+    }
+    .work-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    }
+    .work-thumb {
+      height: 160px;
+      background-color: #e9ecef;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #888;
+      font-size: 13px;
+      font-weight: bold;
+    }
+    .work-body {
+      padding: 20px;
+    }
+    .work-tag {
+      display: inline-block;
+      font-size: 11px;
+      background: #eee;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+    .work-title {
+      margin: 0 0 8px;
+      font-size: 20px;
+    }
+    .work-desc {
+      margin: 0;
+      font-size: 13px;
+      color: #555;
+    }
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      color: #888;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>MY CREATIONS</h1>
+    <p>一次創作・世界観・キャラクターアーカイブ</p>
+  </header>
+
+  <main>
+    <h2 class="section-title">WORKS / 作品一覧</h2>
+
+    <div class="works-grid">
+      <!-- 作品1：エテーナ -->
+      <a href="etena.html" class="work-card">
+        <div class="work-thumb">IMAGE / サムネイル画像枠</div>
+        <div class="work-body">
+          <span class="work-tag">ファンタジー</span>
+          <h3 class="work-title">永遠無窮物語</h3>
+          <p class="work-desc">運命から抗う人々の物語。</p>
+        </div>
+      </a>
+
+      <!-- 作品2：追加用テンプレート -->
+      <a href="#" class="work-card">
+        <div class="work-thumb">COMING SOON</div>
+        <div class="work-body">
+          <span class="work-tag">ジャンル</span>
+          <h3 class="work-title">瓦解の先蹤者</h3>
+          <p class="work-desc">ここに新しい創作のキャッチコピーが入ります。</p>
+        </div>
+      </a>
+
+      <!-- 作品3：追加用テンプレート -->
+      <a href="#" class="work-card">
+        <div class="work-thumb">COMING SOON</div>
+        <div class="work-body">
+          <span class="work-tag">ジャンル</span>
+          <h3 class="work-title">次の創作タイトル</h3>
+          <p class="work-desc">ここに新しい創作のキャッチコピーが入ります。</p>
+        </div>
+      </a>
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2026 My Creations. All Rights Reserved.
+  </footer>
+
+</body>
+</html>
