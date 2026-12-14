@@ -35,64 +35,174 @@
       padding: 0 20px;
     }
     .section-title {
-      font-size: 18px;
+      font-size: 19px;
       border-left: 4px solid #222;
       padding-left: 12px;
-      margin-bottom: 24px;
+      margin: 48px 0 18px;
     }
-    .works-grid {
+    .section-title:first-child {
+      margin-top: 0;
+    }
+
+    /* 1段目：作品一覧（コンパクトにタイトルが並ぶだけ） */
+    .title-list-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 24px;
-    }
-    .work-card {
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 6px 16px;
       background: #fff;
       border: 1px solid #e0e0e0;
       border-radius: 8px;
+      padding: 18px 24px;
+    }
+    .title-item {
+      color: #222;
+      font-weight: bold;
+      font-size: 14px;
+      padding: 2px 0;
+    }
+    .title-item::before {
+      content: "・";
+      color: #888;
+      margin-right: 4px;
+    }
+
+    /* 2段目：シリーズ作品（align-items: start で隣の箱が連動して伸びないように固定） */
+    .series-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      gap: 20px;
+      align-items: start;
+    }
+    details.series-box {
+      background: #fff;
+      border: 1px solid #d0d5dd;
+      border-radius: 8px;
       overflow: hidden;
+      transition: box-shadow 0.2s;
+    }
+    details.series-box:hover {
+      box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+    }
+    details.series-box summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: #fff;
+    }
+    details.series-box summary::-webkit-details-marker {
+      display: none;
+    }
+    .series-header-text {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .series-name {
+      font-size: 18px;
+      font-weight: bold;
+      color: #222;
+    }
+    .series-desc {
+      font-size: 12px;
+      font-weight: normal;
+      color: #666;
+      line-height: 1.5;
+    }
+    details.series-box summary::after {
+      content: "＋ 作品を見る";
+      font-size: 12px;
+      color: #666;
+      background: #f1f3f5;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-weight: normal;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    details.series-box[open] summary {
+      border-bottom: 1px solid #eee;
+      background: #fafafa;
+    }
+    details.series-box[open] summary::after {
+      content: "－ 閉じる";
+    }
+    .series-works-list {
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .series-work-item {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      padding: 12px 16px;
+      border: 1px solid #e9ecef;
+      border-radius: 6px;
+      background: #fff;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+    .series-work-item:hover {
+      border-color: #222;
+      transform: translateX(4px);
+    }
+    .series-work-badge {
+      display: inline-block;
+      font-size: 11px;
+      background: #222;
+      color: #fff;
+      padding: 1px 8px;
+      border-radius: 4px;
+      margin-bottom: 4px;
+      font-weight: bold;
+    }
+    .series-work-item h4 {
+      margin: 0 0 2px;
+      font-size: 16px;
+    }
+    .series-work-item p {
+      margin: 0;
+      font-size: 12px;
+      color: #666;
+    }
+
+    /* 3段目：単発作品カード */
+    .single-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .single-card {
+      background: #fff;
+      border: 1px solid #d0d5dd;
+      border-radius: 8px;
+      padding: 24px;
       text-decoration: none;
       color: inherit;
       transition: transform 0.2s, box-shadow 0.2s;
-      display: flex;
-      flex-direction: column;
+      display: block;
     }
-    .work-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    .single-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.08);
     }
-    .work-thumb {
-      height: 160px;
-      background-color: #e9ecef;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #888;
-      font-size: 13px;
-      font-weight: bold;
-    }
-    .work-body {
-      padding: 20px;
-    }
-    .work-tag {
-      display: inline-block;
-      font-size: 11px;
-      background: #eee;
-      padding: 2px 8px;
-      border-radius: 4px;
-      margin-bottom: 8px;
-    }
-    .work-title {
+    .single-card h3 {
       margin: 0 0 8px;
-      font-size: 20px;
+      font-size: 19px;
     }
-    .work-desc {
+    .single-card p {
       margin: 0;
       font-size: 13px;
       color: #555;
     }
+
     footer {
       text-align: center;
-      padding: 40px 20px;
+      padding: 50px 20px;
       color: #888;
       font-size: 12px;
     }
@@ -106,37 +216,114 @@
   </header>
 
   <main>
-    <h2 class="section-title">WORKS / 作品一覧</h2>
+    <!-- 1段目：作品一覧（タイトルがコンパクトに並ぶだけ） -->
+    <h2 class="section-title">作品一覧</h2>
+    <div class="title-list-grid">
+      <div class="title-item">永遠無窮物語</div>
+      <div class="title-item">瓦解の先蹤者</div>
+      <div class="title-item">神殺しの子</div>
+      <div class="title-item">浮生若夢ノ旅</div>
+      <div class="title-item">果ての月に君といたかった。</div>
+      <div class="title-item">英雄譚</div>
+      <div class="title-item">狂人譚</div>
+      <div class="title-item">無名譚</div>
+      <div class="title-item">暗晦にてこんにちは</div>
+      <div class="title-item">Pile Of Corpses</div>
+    </div>
 
-    <div class="works-grid">
-      <!-- 作品1：エテーナ -->
-      <a href="etena.html" class="work-card">
-        <div class="work-thumb">IMAGE / サムネイル画像枠</div>
-        <div class="work-body">
-          <span class="work-tag">ファンタジー</span>
-          <h3 class="work-title">永遠無窮物語</h3>
-          <p class="work-desc">運命から抗う人々の物語。</p>
+    <!-- 2段目：シリーズ作品（シリーズ説明文＋クリックで開閉） -->
+    <h2 class="section-title">シリーズ作品</h2>
+    <div class="series-grid">
+
+      <!-- エテーナシリーズ -->
+      <details class="series-box">
+        <summary>
+          <div class="series-header-text">
+            <span class="series-name">エテーナシリーズ</span>
+            <span class="series-desc">四界が存在する星『エテーナ』を軸とした本編・過去編、およびキャラクターが交差する関連作。</span>
+          </div>
+        </summary>
+        <div class="series-works-list">
+          <a href="etena.html" class="series-work-item">
+            <span class="series-work-badge">1作目 / 本編</span>
+            <h4>永遠無窮物語</h4>
+            <p>終わりを望む脅威と、過酷な運命に立ち抗う物語。</p>
+          </a>
+          <a href="gakai.html" class="series-work-item">
+            <span class="series-work-badge">2作目 / 過去編</span>
+            <h4>瓦解の先蹤者</h4>
+            <p>『永遠無窮物語』の前日譚となる過去編。</p>
+          </a>
+          <a href="kamigoroshi.html" class="series-work-item">
+            <span class="series-work-badge">関連作 / 別舞台</span>
+            <h4>神殺しの子</h4>
+            <p>エテーナとは異なる舞台で描かれる、既出キャラ登場の関連作。</p>
+          </a>
         </div>
+      </details>
+
+      <!-- （名称未定）シリーズ -->
+      <details class="series-box">
+        <summary>
+          <div class="series-header-text">
+            <span class="series-name">（名称未定）シリーズ</span>
+            <span class="series-desc">ここにシリーズの概要・世界観の一言説明が入ります。</span>
+          </div>
+        </summary>
+        <div class="series-works-list">
+          <a href="fusho.html" class="series-work-item">
+            <span class="series-work-badge">1作目</span>
+            <h4>浮生若夢ノ旅</h4>
+            <p>シリーズ第1作。</p>
+          </a>
+          <a href="hatenotsuki.html" class="series-work-item">
+            <span class="series-work-badge">2作目 / 続編</span>
+            <h4>果ての月に君といたかった。</h4>
+            <p>『浮生若夢ノ旅』の続編。</p>
+          </a>
+        </div>
+      </details>
+
+      <!-- 狩人譚シリーズ -->
+      <details class="series-box">
+        <summary>
+          <div class="series-header-text">
+            <span class="series-name">狩人譚シリーズ</span>
+            <span class="series-desc">同じ世界線を共有しながら、異なる時代や視点で描かれる物語群。</span>
+          </div>
+        </summary>
+        <div class="series-works-list">
+          <a href="eiyutan.html" class="series-work-item">
+            <span class="series-work-badge">1作目 / 同一世界線</span>
+            <h4>英雄譚</h4>
+            <p>同じ世界線を共有する狩人譚シリーズ第1作。</p>
+          </a>
+          <a href="kyojintan.html" class="series-work-item">
+            <span class="series-work-badge">2作目 / 同一世界線</span>
+            <h4>狂人譚</h4>
+            <p>同じ世界線を共有する狩人譚シリーズ第2作。</p>
+          </a>
+          <a href="mumeitan.html" class="series-work-item">
+            <span class="series-work-badge">3作目 / 同一世界線</span>
+            <h4>無名譚</h4>
+            <p>同じ世界線を共有する狩人譚シリーズ第3作。</p>
+          </a>
+        </div>
+      </details>
+
+    </div>
+
+    <!-- 3段目：単発作品 -->
+    <h2 class="section-title">単発作品</h2>
+    <div class="single-grid">
+      <a href="ankai.html" class="single-card">
+        <h3>暗晦にてこんにちは</h3>
+        <p>ここに『暗晦にてこんにちは』のキャッチコピーが入ります。</p>
       </a>
 
-      <!-- 作品2：追加用テンプレート -->
-      <a href="#" class="work-card">
-        <div class="work-thumb">COMING SOON</div>
-        <div class="work-body">
-          <span class="work-tag">ジャンル</span>
-          <h3 class="work-title">瓦解の先蹤者</h3>
-          <p class="work-desc">ここに新しい創作のキャッチコピーが入ります。</p>
-        </div>
-      </a>
-
-      <!-- 作品3：追加用テンプレート -->
-      <a href="#" class="work-card">
-        <div class="work-thumb">COMING SOON</div>
-        <div class="work-body">
-          <span class="work-tag">ジャンル</span>
-          <h3 class="work-title">次の創作タイトル</h3>
-          <p class="work-desc">ここに新しい創作のキャッチコピーが入ります。</p>
-        </div>
+      <a href="pile.html" class="single-card">
+        <h3>Pile Of Corpses</h3>
+        <p>ここに『Pile Of Corpses』のキャッチコピーが入ります。</p>
       </a>
     </div>
   </main>

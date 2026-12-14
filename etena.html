@@ -28,29 +28,31 @@
       color: #000;
     }
     .hero {
-      background: #1a1d24;
-      color: #fff;
-      padding: 70px 20px;
+      background: #fff;
+      color: #222;
+      padding: 70px 20px 60px;
       text-align: center;
+      border-bottom: 1px solid #e0e0e0;
     }
     .hero .genre {
       font-size: 12px;
       letter-spacing: 0.15em;
-      color: #aaa;
+      color: #666;
       margin-bottom: 8px;
+      font-weight: bold;
     }
     .hero h1 {
       margin: 0 0 16px;
-      font-size: 32px;
-      letter-spacing: 0.1em;
+      font-size: 34px;
+      letter-spacing: 0.12em;
     }
     .hero .catchcopy {
       margin: 0;
       font-size: 15px;
-      color: #d0d5dd;
+      color: #555;
     }
     main {
-      max-width: 820px;
+      max-width: 860px;
       margin: 40px auto;
       padding: 0 20px;
     }
@@ -64,30 +66,43 @@
     h2 {
       margin-top: 0;
       font-size: 18px;
-      border-left: 4px solid #1a1d24;
+      border-left: 4px solid #222;
       padding-left: 12px;
       margin-bottom: 20px;
     }
     .story-text {
       white-space: pre-line;
       font-size: 15px;
+      color: #333;
     }
-    .world-item {
-      border-bottom: 1px solid #eee;
-      padding: 14px 0;
+
+    /* 各セクションの末尾に置く誘導ボタン */
+    .section-footer-links {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid #eee;
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
     }
-    .world-item:last-child {
-      border-bottom: none;
+    .section-btn {
+      display: inline-block;
+      padding: 10px 22px;
+      background: #222;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: bold;
+      transition: background 0.2s, transform 0.2s;
     }
-    .world-item h3 {
-      margin: 0 0 6px;
-      font-size: 16px;
+    .section-btn:hover {
+      background: #444;
+      transform: translateY(-2px);
     }
-    .world-item p {
-      margin: 0;
-      font-size: 14px;
-      color: #555;
-    }
+
+    /* 主要キャラクター */
     .chara-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -119,6 +134,53 @@
       font-size: 13px;
       color: #555;
     }
+
+    /* 世界観・用語（2列グリッドで縦伸びを防止） */
+    .world-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 14px;
+    }
+    .world-item {
+      border: 1px solid #e9ecef;
+      background: #fafafa;
+      border-radius: 6px;
+      padding: 16px;
+    }
+    .world-item h3 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      color: #222;
+    }
+    .world-item p {
+      margin: 0;
+      font-size: 13px;
+      color: #555;
+      line-height: 1.6;
+    }
+
+    /* 用語が増えたときの折りたたみ枠 */
+    details.more-terms {
+      margin-top: 14px;
+    }
+    details.more-terms summary {
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: bold;
+      color: #555;
+      padding: 8px 12px;
+      background: #f1f3f5;
+      border-radius: 6px;
+      display: inline-block;
+    }
+    details.more-terms summary:hover {
+      background: #e2e8f0;
+      color: #222;
+    }
+    details.more-terms .world-grid {
+      margin-top: 14px;
+    }
+
     footer {
       text-align: center;
       padding: 30px 20px;
@@ -134,15 +196,15 @@
   </nav>
 
   <div class="hero">
-    <div class="genre">FANTASY / ORIGINAL</div>
+    <div class="genre">ETENA SERIES #01 / FANTASY</div>
     <h1>永遠無窮物語</h1>
-    <p class="catchcopy">運命に抗う人々の物語。</p>
+    <p class="catchcopy">終わりを望む脅威と、過酷な運命に立ち抗う物語。</p>
   </div>
 
   <main>
-    <!-- STORY / あらすじ -->
+    <!-- 1. STORY / 全体あらすじ -->
     <section>
-      <h2>STORY / あらすじ</h2>
+      <h2>STORY / 全体あらすじ</h2>
       <div class="story-text">人界・天界・魔界・境界の四界が存在する世界『エテーナ』。
 人々が暮らす人界には七つの区域が存在する。だが、現在謎のテロ組織『カラプス（崩壊）』による破壊活動が各区で相次いでいた。
 彼らはこの世界に終わりをもたらす者として君臨し、その思想に賛同する七つの尖兵組織が各区域で暴虐を尽くし、世界は破滅の淵に立たされる。
@@ -150,24 +212,15 @@
 過去の記憶を失っている少年・ガラは、その脅威に巻き込まれたことを機に、彼らの底知れぬ異常さと理不尽を目の当たりにした。自らの因縁と失われた過去を追い求めながら、彼らを止めるため様々な仲間たちと出会い、共に各区を巡り行く。
 各区での問題や暗躍する組織、それぞれの思惑と正義に直面しながらも前へ進む一行。そして少しずつ、この世界の真実に触れ始める――。
 カラプスの野望を止めるため、ガラたちは、過酷な運命に立ち抗う。</div>
-    </section>
 
-    <!-- WORLD / 世界観・用語 -->
-    <section>
-      <h2>WORLD / 世界観・用語</h2>
-      <div class="world-item">
-        <h3>世界『エテーナ』と四界</h3>
-        <p>人界・天界・魔界・境界の四つの界が存在する星。人々が暮らす人界には七つの区域が広がっている。</p>
-      </div>
-      <div class="world-item">
-        <h3>カラプス（崩壊）</h3>
-        <p>世界に終わりをもたらそうとする謎のテロ組織。その思想に賛同する七つの尖兵組織が人界の各区域で暗躍している。</p>
+      <div class="section-footer-links">
+        <a href="etena_story.html" class="section-btn">📖 本編・章ごとのあらすじを見る →</a>
       </div>
     </section>
 
-    <!-- CHARACTER / キャラクター -->
+    <!-- 2. MAIN CHARACTER / 主要キャラクター -->
     <section>
-      <h2>CHARACTER / キャラクター</h2>
+      <h2>MAIN CHARACTER / 主要キャラクター</h2>
       <div class="chara-grid">
         <div class="chara-card">
           <div class="chara-img">立ち絵・画像枠</div>
@@ -177,8 +230,48 @@
         <div class="chara-card">
           <div class="chara-img">立ち絵・画像枠</div>
           <h3>仲間キャラクター（追加用）</h3>
-          <p>ここにキャラクターの解説や設定を入れられます。</p>
+          <p>ここに主要キャラクターの解説を入れられます。</p>
         </div>
+      </div>
+
+      <!-- キャラ一覧ボタンだけをスッキリ配置 -->
+      <div class="section-footer-links">
+        <a href="etena_characters.html" class="section-btn">👤 キャラクター一覧（一気見） →</a>
+      </div>
+    </section>
+
+    <!-- 3. WORLD / 世界観・用語 -->
+    <section>
+      <h2>WORLD / 世界観・用語</h2>
+      <div class="world-grid">
+        <div class="world-item">
+          <h3>世界『エテーナ』と四界</h3>
+          <p>人界・天界・魔界・境界の四つの界が存在する星。人々が暮らす人界には七つの区域が広がっている。</p>
+        </div>
+        <div class="world-item">
+          <h3>カラプス（崩壊）</h3>
+          <p>世界に終わりをもたらそうとする謎のテロ組織。その思想に賛同する七つの尖兵組織が人界の各区域で暗躍している。</p>
+        </div>
+      </div>
+
+      <!-- 用語が5個以上に増えたときは、この中に追加すると普段は折りたたまれます -->
+      <details class="more-terms">
+        <summary>＋ その他の用語・設定を開く</summary>
+        <div class="world-grid">
+          <div class="world-item">
+            <h3>人界の七区域（追加サンプル）</h3>
+            <p>人界を構成する七つの領域。うち一区域は幻とされる神秘の領域を擁する。</p>
+          </div>
+          <div class="world-item">
+            <h3>尖兵組織（追加サンプル）</h3>
+            <p>カラプスの終末思想に賛同し、各区域で破壊活動を行う七つの組織。</p>
+          </div>
+        </div>
+      </details>
+
+      <!-- 勢力・組織ボタンを用語の直下に配置 -->
+      <div class="section-footer-links">
+        <a href="etena_factions.html" class="section-btn">⚔️ 勢力・組織と所属キャラを見る →</a>
       </div>
     </section>
   </main>

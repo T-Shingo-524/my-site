@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ガラ | 永遠無窮物語</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", sans-serif;
+      background-color: #f8f9fa;
+      color: #222;
+      margin: 0;
+      padding: 0;
+      line-height: 1.8;
+    }
+    nav {
+      background: #fff;
+      border-bottom: 1px solid #e0e0e0;
+      padding: 14px 20px;
+      font-size: 13px;
+      display: flex;
+      gap: 20px;
+    }
+    nav a {
+      text-decoration: none;
+      color: #555;
+      font-weight: bold;
+    }
+    nav a:hover {
+      color: #000;
+    }
+    main {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    /* 外枠カード */
+    .profile-wrapper {
+      background: #fff;
+      border: 1px solid #e0e0e0;
+      border-radius: 10px;
+      padding: 36px;
+    }
+
+    /* 上半分：左に立ち絵、右にキャラ名・説明 */
+    .profile-top {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 36px;
+      align-items: start;
+    }
+    @media (max-width: 768px) {
+      .profile-top {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* 左側：全身立ち絵エリア */
+    .standing-art-box {
+      width: 100%;
+      min-height: 500px;
+      background: #f1f3f5;
+      border: 1px solid #e9ecef;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #888;
+      font-size: 13px;
+      overflow: hidden;
+    }
+    .standing-art-box img {
+      width: 100%;
+      height: auto;
+      max-height: 600px;
+      object-fit: contain;
+    }
+
+    /* 右側：キャラ名・説明エリア */
+    .profile-right {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .chara-header {
+      border-bottom: 2px solid #222;
+      padding-bottom: 14px;
+    }
+    .chara-tag {
+      display: inline-block;
+      font-size: 11px;
+      background: #222;
+      color: #fff;
+      padding: 2px 10px;
+      border-radius: 4px;
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+    .chara-header h1 {
+      margin: 0;
+      font-size: 32px;
+      letter-spacing: 0.08em;
+    }
+    .chara-sub {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: #666;
+    }
+    .chara-description {
+      font-size: 15px;
+      color: #333;
+      white-space: pre-line;
+      margin: 0;
+    }
+
+    /* 下半分：横長コンパクトな関連キャラエリア（2枚目手書き図の構成） */
+    .related-section {
+      margin-top: 36px;
+      padding-top: 28px;
+      border-top: 1px solid #e0e0e0;
+    }
+    .related-title {
+      margin: 0 0 16px;
+      font-size: 16px;
+      font-weight: bold;
+      color: #222;
+      border-left: 4px solid #222;
+      padding-left: 10px;
+    }
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 14px;
+    }
+    .related-card {
+      background: #fafafa;
+      border: 1px solid #e0e0e0;
+      border-radius: 6px;
+      padding: 10px 14px;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+    }
+    .related-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      border-color: #222;
+      background: #fff;
+    }
+    /* 左側の小さな顔サムネ枠（60x60px） */
+    .related-thumb {
+      width: 60px;
+      height: 60px;
+      border-radius: 6px;
+      background: #e9ecef;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      color: #888;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .related-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+    /* 右側の名前＋関係性 */
+    .related-info {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-width: 0;
+    }
+    .related-name {
+      font-size: 15px;
+      font-weight: bold;
+      color: #222;
+      line-height: 1.3;
+      margin-bottom: 2px;
+    }
+    .related-rel {
+      font-size: 12px;
+      color: #666;
+      line-height: 1.4;
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      color: #888;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="etena_characters.html">← キャラクター一覧へ戻る</a>
+    <a href="etena.html">永遠無窮物語 TOPへ</a>
+  </nav>
+
+  <main>
+    <div class="profile-wrapper">
+      <!-- 上半分：立ち絵 ＋ キャラ名・説明 -->
+      <div class="profile-top">
+        <div class="standing-art-box">
+          <!-- 画像を入れるときは <img src="gara_standing.png"> に書き換え -->
+          全身立ち絵枠
+        </div>
+
+        <div class="profile-right">
+          <div class="chara-header">
+            <span class="chara-tag">主人公一行</span>
+            <h1>ガラ</h1>
+            <p class="chara-sub">（ここに英語表記や肩書き・キャッチフレーズなど）</p>
+          </div>
+
+          <p class="chara-description">過去の記憶を失っている少年。カラプスの脅威に巻き込まれたことを機に、仲間と共に各区を巡る旅へ出る主人公。口は悪いが根は優しく仲間思いで良心的。煽り耐性がなく、すぐ手も出る。幼少期や昔の記憶がなく曖昧で、両腕が欠損。獣の耳と危機察知能力が野生の獣並に強い。好物は肉で、水と寒さに弱い。右目の眼帯は本人曰く気づいたらついてたとのこと。目の有無は分からず、何度か外しかけたが言い寄らぬ違和感と悪寒に襲われる為付けっぱなしにしている。眼帯に書かれてる文字は他人には見えない。首にかけてる特別なマフラーは自在に動かすことができ、欠損した両腕の代わりを務めている。日常生活に支障はない。硬さや柔らかさ、伸縮も自由自在。肌身離さず纏っている。</p>
+        </div>
+      </div>
+
+      <!-- 下半分：横長コンパクトな関連キャラエリア -->
+      <div class="related-section">
+        <h2 class="related-title">RELATED CHARACTERS / 関連キャラクター</h2>
+        <div class="related-grid">
+          <a href="chara_diza.html" class="related-card">
+            <div class="related-thumb">顔枠</div>
+            <div class="related-info">
+              <div class="related-name">ディザ</div>
+              <div class="related-rel">共に旅をする仲間</div>
+            </div>
+          </a>
+
+          <a href="chara_ex.html" class="related-card">
+            <div class="related-thumb">顔枠</div>
+            <div class="related-info">
+              <div class="related-name">エクス</div>
+              <div class="related-rel">（関係性を一言記載）</div>
+            </div>
+          </a>
+
+          <a href="chara_meramer.html" class="related-card">
+            <div class="related-thumb">顔枠</div>
+            <div class="related-info">
+              <div class="related-name">メラマー</div>
+              <div class="related-rel">（関係性を一言記載）</div>
+            </div>
+          </a>
+
+          <a href="chara_riwen.html" class="related-card">
+            <div class="related-thumb">顔枠</div>
+            <div class="related-info">
+              <div class="related-name">リーウェン</div>
+              <div class="related-rel">（関係性を一言記載）</div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2026 My Creations. All Rights Reserved.
+  </footer>
+
+</body>
+</html>

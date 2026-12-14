@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>キャラクター一覧 | 永遠無窮物語</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", sans-serif;
+      background-color: #f8f9fa;
+      color: #222;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+    nav {
+      background: #fff;
+      border-bottom: 1px solid #e0e0e0;
+      padding: 14px 20px;
+      font-size: 13px;
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    nav a {
+      text-decoration: none;
+      color: #555;
+      font-weight: bold;
+    }
+    nav a:hover {
+      color: #000;
+    }
+    .page-header {
+      background: #fff;
+      padding: 45px 20px;
+      text-align: center;
+      border-bottom: 1px solid #e0e0e0;
+    }
+    .page-header .sub {
+      font-size: 12px;
+      letter-spacing: 0.15em;
+      color: #666;
+      font-weight: bold;
+    }
+    .page-header h1 {
+      margin: 6px 0 0;
+      font-size: 26px;
+      letter-spacing: 0.1em;
+    }
+    main {
+      max-width: 960px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    /* 4列グリッド（サムネ＋名前だけのスッキリ表示） */
+    .chara-list-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 20px;
+    }
+    .chara-thumb-card {
+      background: #fff;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      text-align: center;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+      display: flex;
+      flex-direction: column;
+    }
+    .chara-thumb-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.08);
+      border-color: #222;
+    }
+    /* 肩から上のサムネ枠 */
+    .chara-bustup {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: #e9ecef;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #888;
+      font-size: 12px;
+      overflow: hidden;
+    }
+    .chara-bustup img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center; /* 顔・肩上が見切れないよう上基準で切り抜き */
+    }
+    .chara-name-box {
+      padding: 12px 10px;
+      background: #fff;
+      border-top: 1px solid #f0f0f0;
+    }
+    .chara-name-box h2 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: bold;
+      color: #222;
+    }
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      color: #888;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="etena.html">← 永遠無窮物語 TOPへ戻る</a>
+    <a href="etena_story.html">本編あらすじへ →</a>
+    <a href="etena_factions.html">勢力・組織一覧へ →</a>
+  </nav>
+
+  <div class="page-header">
+    <div class="sub">CHARACTERS / 登場人物一覧</div>
+    <h1>永遠無窮物語 ― キャラクター</h1>
+  </div>
+
+  <main>
+    <div class="chara-list-grid">
+      <!-- ガラ（クリックで chara_gara.html へ移動） -->
+      <a href="chara_gara.html" class="chara-thumb-card">
+        <div class="chara-bustup">バストアップ画像枠</div>
+        <div class="chara-name-box">
+          <h2>ガラ</h2>
+        </div>
+      </a>
+
+      <!-- ディザ（増やすときはこの <a ...> 〜 </a> をコピペ） -->
+      <a href="chara_diza.html" class="chara-thumb-card">
+        <div class="chara-bustup">バストアップ画像枠</div>
+        <div class="chara-name-box">
+          <h2>ディザ</h2>
+        </div>
+      </a>
+
+      <!-- エクス -->
+      <a href="chara_ex.html" class="chara-thumb-card">
+        <div class="chara-bustup">バストアップ画像枠</div>
+        <div class="chara-name-box">
+          <h2>エクス</h2>
+        </div>
+      </a>
+
+      <!-- メラマー -->
+      <a href="chara_meramer.html" class="chara-thumb-card">
+        <div class="chara-bustup">バストアップ画像枠</div>
+        <div class="chara-name-box">
+          <h2>メラマー</h2>
+        </div>
+      </a>
+
+      <!-- リーウェン -->
+      <a href="chara_riwen.html" class="chara-thumb-card">
+        <div class="chara-bustup">バストアップ画像枠</div>
+        <div class="chara-name-box">
+          <h2>リーウェン</h2>
+        </div>
+      </a>
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2026 My Creations. All Rights Reserved.
+  </footer>
+
+</body>
+</html>

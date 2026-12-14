@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>勢力・組織一覧 | 永遠無窮物語</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", sans-serif;
+      background-color: #f8f9fa;
+      color: #222;
+      margin: 0;
+      padding: 0;
+      line-height: 1.8;
+    }
+    nav {
+      background: #fff;
+      border-bottom: 1px solid #e0e0e0;
+      padding: 14px 20px;
+      font-size: 13px;
+      display: flex;
+      gap: 20px;
+    }
+    nav a {
+      text-decoration: none;
+      color: #555;
+      font-weight: bold;
+    }
+    nav a:hover {
+      color: #000;
+    }
+    .page-header {
+      background: #fff;
+      padding: 50px 20px;
+      text-align: center;
+      border-bottom: 1px solid #e0e0e0;
+    }
+    .page-header .sub {
+      font-size: 12px;
+      letter-spacing: 0.15em;
+      color: #666;
+      font-weight: bold;
+    }
+    .page-header h1 {
+      margin: 8px 0 0;
+      font-size: 28px;
+      letter-spacing: 0.1em;
+    }
+    main {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    .faction-box {
+      position: relative;
+      background: #fff;
+      border: 1px solid #e0e0e0;
+      border-radius: 10px;
+      padding: 32px;
+      margin-bottom: 40px;
+      overflow: hidden;
+    }
+    .faction-symbol-bg {
+      position: absolute;
+      right: -20px;
+      bottom: -20px;
+      width: 260px;
+      height: 260px;
+      opacity: 0.08;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: bold;
+      color: #000;
+      border: 2px dashed #000;
+      border-radius: 50%;
+    }
+    .faction-symbol-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .faction-content {
+      position: relative;
+      z-index: 1;
+    }
+    .faction-tag {
+      display: inline-block;
+      font-size: 11px;
+      background: #c53030;
+      color: #fff;
+      padding: 2px 10px;
+      border-radius: 4px;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+    .faction-tag.ally {
+      background: #2b6cb0;
+    }
+    .faction-title {
+      margin: 0 0 12px;
+      font-size: 24px;
+      color: #222;
+    }
+    .faction-desc {
+      margin: 0 0 24px;
+      font-size: 14px;
+      color: #444;
+    }
+    .member-heading {
+      font-size: 14px;
+      color: #555;
+      border-bottom: 1px solid #e0e0e0;
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+      letter-spacing: 0.05em;
+      font-weight: bold;
+    }
+    .member-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .member-card {
+      background: rgba(250, 250, 250, 0.9);
+      border: 1px solid #e0e0e0;
+      border-radius: 6px;
+      padding: 16px;
+    }
+    .member-img {
+      height: 150px;
+      background: #e9ecef;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #888;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+    .member-role {
+      font-size: 11px;
+      color: #666;
+      font-weight: bold;
+    }
+    .member-card h4 {
+      margin: 2px 0 6px;
+      font-size: 16px;
+      color: #222;
+    }
+    .member-card p {
+      margin: 0;
+      font-size: 13px;
+      color: #555;
+    }
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      color: #888;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="etena.html">← 永遠無窮物語 TOPへ戻る</a>
+    <a href="etena_story.html">本編あらすじへ →</a>
+  </nav>
+
+  <div class="page-header">
+    <div class="sub">FACTIONS & ORGANIZATIONS / 勢力・組織</div>
+    <h1>永遠無窮物語 ― 勢力・所属キャラクター</h1>
+  </div>
+
+  <main>
+    <section class="faction-box">
+      <div class="faction-symbol-bg">SYMBOL</div>
+
+      <div class="faction-content">
+        <span class="faction-tag">敵対組織 / 終末思想</span>
+        <h2 class="faction-title">カラプス（崩壊）</h2>
+        <p class="faction-desc">世界に終わりをもたらそうとする謎のテロ組織。世界への激しい憎悪を掲げ、星『エテーナ』そのものの消滅を目論む。人界の七つの区域それぞれに思想へ賛同する尖兵組織を配置している。</p>
+
+        <div class="member-heading">BELONGING CHARACTERS / 所属キャラクター</div>
+        <div class="member-grid">
+          <div class="member-card">
+            <div class="member-img">キャラ画像枠</div>
+            <div class="member-role">カラプス幹部 / 因縁の相手</div>
+            <h4>（キャラクター名）</h4>
+            <p>ガラの過去の生い立ちに関わる人物。ここに解説が入ります。</p>
+          </div>
+          <div class="member-card">
+            <div class="member-img">キャラ画像枠</div>
+            <div class="member-role">尖兵組織リーダー</div>
+            <h4>（キャラクター名）</h4>
+            <p>第〇区域で暗躍する尖兵組織の指導者。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="faction-box">
+      <div class="faction-symbol-bg">SYMBOL</div>
+
+      <div class="faction-content">
+        <span class="faction-tag ally">主人公一行 / 抵抗勢力</span>
+        <h2 class="faction-title">（主人公たちの組織・グループ名）</h2>
+        <p class="faction-desc">カラプスの野望を阻止し、星『エテーナ』を守るために立ち上がった者たち。</p>
+
+        <div class="member-heading">BELONGING CHARACTERS / 所属キャラクター</div>
+        <div class="member-grid">
+          <div class="member-card">
+            <div class="member-img">キャラ画像枠</div>
+            <div class="member-role">主人公</div>
+            <h4>ガラ</h4>
+            <p>過去の記憶を失っている少年。仲間と共に各区を巡り、過酷な運命に立ち抗う。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 My Creations. All Rights Reserved.
+  </footer>
+
+</body>
+</html>
